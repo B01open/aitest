@@ -1,0 +1,61 @@
+<!--pages/result/result.wxml-->
+<view class="result-page page-container">
+  <canvas canvas-id="resultCanvas" class="hidden-canvas"></canvas>
+  <view class="page-header">
+    <text class="page-title">你的天赋报告</text>
+  </view>
+
+  <scroll-view class="page-content" scroll-y>
+    <view class="result-card">
+      <view class="result-main-title">
+        <text class="deco">✨</text>
+        <text>你的天赋报告</text>
+        <text class="deco">✨</text>
+      </view>
+
+      <view class="result-sections">
+        <view class="result-section" wx:for="{{sections}}" wx:key="title">
+          <view class="result-title">
+            <text class="title-icon">{{item.icon}}</text>
+            <text>{{item.title}}</text>
+          </view>
+
+          <view class="result-subtitles" wx:if="{{item.subtitles && item.subtitles.length > 0}}">
+            <view class="result-subtitle" wx:for="{{item.subtitles}}" wx:for-item="sub" wx:key="title">
+              <text class="subtitle-icon">{{sub.icon}}</text>
+              <text>{{sub.title}}</text>
+            </view>
+
+            <view class="result-content">
+              <view class="result-paragraph" wx:for="{{sub.paragraphs}}" wx:for-item="p" wx:key="*this">
+                <text>{{p}}</text>
+              </view>
+
+              <view class="result-list" wx:if="{{sub.list && sub.list.length > 0}}">
+                <view class="result-list-item" wx:for="{{sub.list}}" wx:for-item="li" wx:key="*this">
+                  <text class="list-icon">💫</text>
+                  <text>{{li}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <view class="result-content" wx:else>
+            <view class="result-paragraph" wx:for="{{item.paragraphs}}" wx:for-item="p" wx:key="*this">
+              <text>{{p}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="result-footer-deco">
+      <text>🌟 愿你前程似锦 🌟</text>
+    </view>
+  </scroll-view>
+
+  <view class="page-footer result-footer">
+    <button class="btn-secondary" bindtap="onSaveTap">保存图片</button>
+    <button class="btn-primary" bindtap="onRetestTap">再测一次</button>
+  </view>
+</view>

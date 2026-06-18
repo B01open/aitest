@@ -1,0 +1,113 @@
+<!--pages/form/form.wxml-->
+<view class="form-page page-container">
+  <view class="page-header">
+    <view class="btn-back" bindtap="onBackTap">
+      <text class="back-icon">‹</text>
+    </view>
+    <text class="page-title">基本信息</text>
+    <text class="page-step">1/2</text>
+  </view>
+
+  <view class="page-content">
+    <!-- 身份选择 -->
+    <view class="form-section">
+      <text class="section-title">你的身份</text>
+      <view class="radio-group">
+        <view class="radio-item {{formData.identity === 'student' ? 'active' : ''}}" bindtap="onIdentityTap" data-value="student">
+          <text>学生</text>
+          <text class="item-icon">👨‍🎓</text>
+        </view>
+        <view class="radio-item {{formData.identity === 'parent' ? 'active' : ''}}" bindtap="onIdentityTap" data-value="parent">
+          <text>家长</text>
+          <text class="item-icon">👨‍👩</text>
+        </view>
+      </view>
+      <text class="error-msg {{errors.identity ? 'show' : ''}}">请选择你的身份</text>
+    </view>
+
+    <!-- 学生类型（仅学生显示） -->
+    <view class="form-section" wx:if="{{formData.identity === 'student'}}">
+      <text class="section-title">学生类型</text>
+      <view class="radio-group">
+        <view class="radio-item {{formData.studentType === 'middle' ? 'active' : ''}}" bindtap="onStudentTypeTap" data-value="middle">
+          <text>中学生/高中生</text>
+        </view>
+        <view class="radio-item {{formData.studentType === 'college' ? 'active' : ''}}" bindtap="onStudentTypeTap" data-value="college">
+          <text>大学生</text>
+        </view>
+      </view>
+      <text class="error-msg {{errors.studentType ? 'show' : ''}}">请选择学生类型</text>
+    </view>
+
+    <!-- 性别 -->
+    <view class="form-section">
+      <text class="section-title">性别</text>
+      <view class="radio-group">
+        <view class="radio-item {{formData.gender === 'male' ? 'active' : ''}}" bindtap="onGenderTap" data-value="male">
+          <text>男</text>
+          <text class="item-icon">♂</text>
+        </view>
+        <view class="radio-item {{formData.gender === 'female' ? 'active' : ''}}" bindtap="onGenderTap" data-value="female">
+          <text>女</text>
+          <text class="item-icon">♀</text>
+        </view>
+      </view>
+      <text class="error-msg {{errors.gender ? 'show' : ''}}">请选择性别</text>
+    </view>
+
+    <!-- 年龄段 -->
+    <view class="form-section">
+      <text class="section-title">年龄段</text>
+      <view class="age-group">
+        <view class="age-item {{formData.ageGroup === 'child' ? 'active' : ''}}" bindtap="onAgeGroupTap" data-value="child">
+          <text class="age-icon">👶</text>
+          <text class="age-label">儿童</text>
+          <text class="age-desc">0-12岁</text>
+        </view>
+        <view class="age-item {{formData.ageGroup === 'teen' ? 'active' : ''}}" bindtap="onAgeGroupTap" data-value="teen">
+          <text class="age-icon">🧑</text>
+          <text class="age-label">少年</text>
+          <text class="age-desc">13-17岁</text>
+        </view>
+        <view class="age-item {{formData.ageGroup === 'young' ? 'active' : ''}}" bindtap="onAgeGroupTap" data-value="young">
+          <text class="age-icon">👨</text>
+          <text class="age-label">青年</text>
+          <text class="age-desc">18-40岁</text>
+        </view>
+        <view class="age-item {{formData.ageGroup === 'middle' ? 'active' : ''}}" bindtap="onAgeGroupTap" data-value="middle">
+          <text class="age-icon">👴</text>
+          <text class="age-label">中年</text>
+          <text class="age-desc">41-59岁</text>
+        </view>
+        <view class="age-item {{formData.ageGroup === 'elder' ? 'active' : ''}}" bindtap="onAgeGroupTap" data-value="elder">
+          <text class="age-icon">👵</text>
+          <text class="age-label">老年</text>
+          <text class="age-desc">60岁及以上</text>
+        </view>
+      </view>
+      <text class="error-msg {{errors.ageGroup ? 'show' : ''}}">请选择年龄段</text>
+    </view>
+
+    <!-- 出生地点 -->
+    <view class="form-section">
+      <text class="section-title">出生地点</text>
+      <view class="location-picker">
+        <picker class="picker-row" mode="selector" range="{{provinces}}" range-key="name" value="{{provinceIndex}}" bindchange="onProvinceChange">
+          <view class="picker-display">
+            {{selectedProvince || '省/直辖市'}}
+          </view>
+        </picker>
+        <picker class="picker-row" mode="selector" range="{{cities}}" range-key="name" value="{{cityIndex}}" bindchange="onCityChange" disabled="{{!selectedProvince}}">
+          <view class="picker-display">
+            {{selectedCity || '市'}}
+          </view>
+        </picker>
+      </view>
+      <text class="error-msg {{errors.location ? 'show' : ''}}">请选择完整的出生地</text>
+    </view>
+  </view>
+
+  <view class="page-footer">
+    <button class="btn-primary" bindtap="onNextTap">下一步</button>
+  </view>
+</view>

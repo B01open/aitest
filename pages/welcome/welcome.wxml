@@ -1,0 +1,40 @@
+<!--pages/welcome/welcome.wxml-->
+<view class="welcome-page">
+  <view class="welcome-content">
+    <view class="logo-container">
+      <view class="logo-circle">
+        <text class="logo-icon">★</text>
+      </view>
+    </view>
+    <text class="welcome-title">AI天赋测评</text>
+    <text class="welcome-desc">探索你的独特天赋</text>
+    <view class="welcome-features">
+      <view class="feature-item">
+        <text class="feature-icon">👤</text>
+        <text class="feature-text">性格分析</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">📚</text>
+        <text class="feature-text">学业指导</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">💼</text>
+        <text class="feature-text">职业规划</text>
+      </view>
+    </view>
+    <view class="agreement-checkbox">
+      <checkbox-group bindchange="onAgreementChange">
+        <label class="checkbox-label">
+          <checkbox value="agree" checked="{{agreed}}" disabled="{{disabled}}" />
+          <text class="checkbox-text">我已阅读并同意</text>
+          <text class="link-text">《用户协议》</text>
+          <text class="checkbox-text">和</text>
+          <text class="link-text" bindtap="onPrivacyTap">《隐私政策》</text>
+        </label>
+      </checkbox-group>
+    </view>
+    <button class="btn-primary btn-agree {{!agreed ? 'disabled' : ''}}" bindtap="onAgreeTap" disabled="{{!agreed}}">
+      同意并参与
+    </button>
+  </view>
+</view>

@@ -1,0 +1,60 @@
+/* pages/privacy/privacy.wxss */
+.privacy-page {
+  background: linear-gradient(180deg, #f8f9ff 0%, #fff 100%);
+}
+
+.privacy-content {
+  padding: 32rpx;
+}
+
+.privacy-section {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.section-content {
+  font-size: 30rpx;
+  line-height: 1.8;
+  color: #666;
+}
+
+.content-text {
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.content-list {
+  padding-left: 20rpx;
+}
+
+.list-item {
+  display: block;
+  margin-bottom: 16rpx;
+  line-height: 1.6;
+}
+
+.contact-info {
+  display: block;
+  margin-top: 16rpx;
+  color: #667eea;
+}
+
+.page-footer {
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.page-footer .btn-primary {
+  width: 100%;
+}

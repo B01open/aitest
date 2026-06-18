@@ -1,0 +1,90 @@
+<!--pages/privacy/privacy.wxml-->
+<view class="privacy-page page-container">
+  <view class="page-header">
+    <text class="page-title">隐私政策</text>
+  </view>
+  
+  <scroll-view class="page-content" scroll-y>
+    <view class="privacy-content">
+      <view class="privacy-section">
+        <text class="section-title">一、信息收集</text>
+        <view class="section-content">
+          <text class="content-text">我们尊重您的隐私。在您使用我们的服务时，我们可能会收集以下信息：</text>
+          <view class="content-list">
+            <text class="list-item">• 您提供的个人信息，如姓名、年龄、性别、联系方式等</text>
+            <text class="list-item">• 您的使用行为数据，如访问记录、功能使用情况等</text>
+            <text class="list-item">• 设备信息，如设备型号、操作系统版本等</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="privacy-section">
+        <text class="section-title">二、信息使用</text>
+        <view class="section-content">
+          <text class="content-text">我们收集的信息将用于：</text>
+          <view class="content-list">
+            <text class="list-item">• 提供和改进我们的服务</text>
+            <text class="list-item">• 为您提供个性化的内容和推荐</text>
+            <text class="list-item">• 保障服务安全和防止欺诈行为</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="privacy-section">
+        <text class="section-title">三、信息保护</text>
+        <view class="section-content">
+          <text class="content-text">我们采取严格的安全措施保护您的信息：</text>
+          <view class="content-list">
+            <text class="list-item">• 使用加密技术传输和存储数据</text>
+            <text class="list-item">• 限制访问权限，仅授权人员可访问</text>
+            <text class="list-item">• 定期进行安全审计和漏洞检测</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="privacy-section">
+        <text class="section-title">四、信息共享</text>
+        <view class="section-content">
+          <text class="content-text">我们不会向第三方出售或分享您的个人信息，除非：</text>
+          <view class="content-list">
+            <text class="list-item">• 获得您的明确同意</text>
+            <text class="list-item">• 遵守法律法规要求</text>
+            <text class="list-item">• 保护我们的合法权益</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="privacy-section">
+        <text class="section-title">五、您的权利</text>
+        <view class="section-content">
+          <text class="content-text">您有权：</text>
+          <view class="content-list">
+            <text class="list-item">• 访问和查看您的个人信息</text>
+            <text class="list-item">• 修改或更正您的个人信息</text>
+            <text class="list-item">• 删除您的个人信息</text>
+            <text class="list-item">• 撤回您的同意</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="privacy-section">
+        <text class="section-title">六、政策更新</text>
+        <view class="section-content">
+          <text class="content-text">我们可能会不定期更新本隐私政策。更新后我们会通过小程序通知您，请定期查看。</text>
+        </view>
+      </view>
+
+      <view class="privacy-section">
+        <text class="section-title">七、联系我们</text>
+        <view class="section-content">
+          <text class="content-text">如果您对隐私政策有任何疑问或建议，请通过以下方式联系我们：</text>
+          <text class="contact-info">邮箱：support@example.com</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="page-footer">
+    <button class="btn-primary" bindtap="onBack">返回</button>
+  </view>
+</view>

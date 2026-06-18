@@ -1,0 +1,48 @@
+<!--pages/concern/concern.wxml-->
+<view class="concern-page page-container">
+  <view class="page-header">
+    <view class="btn-back" bindtap="onBackTap">
+      <text class="back-icon">‹</text>
+    </view>
+    <text class="page-title">关注方向</text>
+    <text class="page-step">2/2</text>
+  </view>
+
+  <view class="page-content">
+    <view class="form-section">
+      <text class="section-title">请选择你关注的方面（可多选）</text>
+      <view class="concern-list">
+        <view
+          class="concern-item {{selectedMap[item.id] ? 'selected' : ''}}"
+          wx:for="{{concernList}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          data-index="{{index}}"
+          bindtap="onConcernTap"
+          hover-class="concern-item-hover"
+          hover-stay-time="80">
+          <text class="concern-check {{selectedMap[item.id] ? 'checked' : ''}}">{{selectedMap[item.id] ? '✓' : ''}}</text>
+          <text class="concern-icon">{{item.emoji}}</text>
+          <text class="concern-label">{{item.label}}</text>
+        </view>
+      </view>
+
+      <view class="other-input">
+        <text class="other-label">其他想说的话（选填）</text>
+        <textarea
+          class="other-textarea"
+          placeholder="请输入其他想了解的内容（最多100字）"
+          maxlength="100"
+          value="{{otherConcern}}"
+          bindinput="onOtherInput"
+        />
+        <text class="char-count">{{charCount}}/100</text>
+      </view>
+      <text class="error-msg {{errors.concern ? 'show' : ''}}">请至少选择一个关注方向</text>
+    </view>
+  </view>
+
+  <view class="page-footer">
+    <button class="btn-primary" bindtap="onGenerateTap">生成结果</button>
+  </view>
+</view>

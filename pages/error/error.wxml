@@ -1,0 +1,9 @@
+<!--pages/error/error.wxml-->
+<view class="error-page page-container">
+  <view class="error-content">
+    <view class="error-icon">⚠️</view>
+    <text class="error-title">抱歉，出了点问题</text>
+    <text class="error-desc">请检查网络后重试</text>
+    <button class="btn-primary" bindtap="onRetryTap">重试</button>
+  </view>
+</view>

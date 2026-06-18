@@ -1,0 +1,20 @@
+{
+  "pages": [
+    "pages/welcome/welcome",
+    "pages/form/form",
+    "pages/concern/concern",
+    "pages/loading/loading",
+    "pages/result/result",
+    "pages/error/error",
+    "pages/privacy/privacy"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#667eea",
+    "navigationBarTitleText": "AI天赋测评",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f8f9ff"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

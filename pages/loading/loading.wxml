@@ -1,0 +1,19 @@
+<!--pages/loading/loading.wxml-->
+<view class="loading-page">
+  <view class="loading-content">
+    <view class="loading-animation">
+      <view class="compass">
+        <view class="compass-outer"></view>
+        <view class="compass-inner"></view>
+        <view class="compass-needle"></view>
+        <view class="compass-center"></view>
+      </view>
+    </view>
+    <text class="loading-text">{{loadingText}}</text>
+    <view class="loading-dots">
+      <text class="dot"></text>
+      <text class="dot"></text>
+      <text class="dot"></text>
+    </view>
+  </view>
+</view>
